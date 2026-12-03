@@ -773,7 +773,7 @@
   var fits = {
     boxy: {
       name: 'Boxy',
-      desc: '<b>The Boxy fit</b> — Comfort Colors 3023CL. A slightly cropped, boxy body with wide, cute short sleeves and a vintage wash. The shortest of the three fits.',
+      desc: '<b>The Boxy fit.</b> A slightly cropped, boxy body with wide, cute short sleeves and a vintage wash. The shortest of the three fits.',
       colors: [
         ['White','#f7f5ef'], ['Ivory','#efe6d0'], ['Pepper','#43413d'], ['Black','#1d1d1f']
       ],
@@ -781,7 +781,7 @@
     },
     classic: {
       name: 'Classic Fit',
-      desc: '<b>The Classic Fit</b> — Comfort Colors 1717. A longer, regular fit with a familiar unisex shape — closest to a classic tee, and kind to long torsos. Bay is its muted grey-green.',
+      desc: '<b>The Classic Fit.</b> A longer, regular fit with a familiar unisex shape — closest to a classic tee, and kind to long torsos. Bay is its muted grey-green.',
       colors: [
         ['White','#f7f5ef'], ['Ivory','#efe6d0'], ['Pepper','#43413d'], ['Bay','#71867f'], ['Black','#1d1d1f']
       ],
@@ -789,7 +789,7 @@
     },
     oversized: {
       name: 'Oversized Fit',
-      desc: '<b>The Oversized Fit</b> — Bella+Canvas 3010. The long, oversized one: wide body, dropped shoulders, about 7″ longer than the Boxy at a size small. Forest is its deep green.',
+      desc: '<b>The Oversized Fit.</b> The long, oversized one: wide body, dropped shoulders, about 7″ longer than the Boxy at a size small. Forest is its deep green.',
       colors: [
         ['White','#f7f5ef'], ['Natural','#e3d5bd'], ['Dark Grey','#55565a'], ['Black','#1d1d1f'], ['Forest','#2f4536']
       ],
@@ -817,7 +817,7 @@
       swatches.appendChild(d);
     });
     shopLink.href = f.url;
-    shopLink.textContent = 'Shop the ' + f.name + ' fit →';
+    shopLink.textContent = 'Shop the ' + f.name + (f.name === 'Boxy' ? ' fit' : '') + ' →';
     shopNote.textContent = 'Opens the Ireland ' + f.name + ' listing in the store.';
     fitBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fit') === key ? 'true' : 'false'); });
   }
@@ -854,7 +854,7 @@
   var japanFits = {
     boxy: {
       name: 'Boxy',
-      desc: '<b>The Boxy fit</b> — Comfort Colors 3023CL. A slightly cropped, boxy body with wide, cute short sleeves and a vintage wash. The shortest of the three fits. Rose Quartz is out of stock in this fit right now.',
+      desc: '<b>The Boxy fit.</b> A slightly cropped, boxy body with wide, cute short sleeves and a vintage wash. The shortest of the three fits. Rose Quartz is out of stock in this fit right now.',
       colors: [
         ['White','#f7f5ef'], ['Ivory','#efe6d0'], ['Peachy','#eec0a6'], ['Pepper','#43413d'], ['Black','#1d1d1f']
       ],
@@ -862,7 +862,7 @@
     },
     classic: {
       name: 'Classic Fit',
-      desc: '<b>The Classic Fit</b> — Comfort Colors 1717. A longer, regular fit with a familiar unisex shape — closest to a classic tee, and kind to long torsos. Bay is its muted grey-green.',
+      desc: '<b>The Classic Fit.</b> A longer, regular fit with a familiar unisex shape — closest to a classic tee, and kind to long torsos. Bay is its muted grey-green.',
       colors: [
         ['White','#f7f5ef'], ['Ivory','#efe6d0'], ['Pepper','#43413d'], ['Bay','#71867f'], ['Black','#1d1d1f']
       ],
@@ -870,7 +870,7 @@
     },
     oversized: {
       name: 'Oversized Fit',
-      desc: '<b>The Oversized Fit</b> — Bella+Canvas 3010. The long, oversized one: wide body, dropped shoulders, about 7″ longer than the Boxy at a size small. Forest is its deep green.',
+      desc: '<b>The Oversized Fit.</b> The long, oversized one: wide body, dropped shoulders, about 7″ longer than the Boxy at a size small. Forest is its deep green.',
       colors: [
         ['White','#f7f5ef'], ['Natural','#e3d5bd'], ['Dark Grey','#55565a'], ['Black','#1d1d1f'], ['Forest','#2f4536']
       ],
@@ -898,7 +898,7 @@
       swatchesJ.appendChild(d);
     });
     shopLinkJ.href = f.url;
-    shopLinkJ.textContent = 'Shop the ' + f.name + ' fit →';
+    shopLinkJ.textContent = 'Shop the ' + f.name + (f.name === 'Boxy' ? ' fit' : '') + ' →';
     shopNoteJ.textContent = 'Opens the Japan ' + f.name + ' listing in the store.';
     fitBtnsJ.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fit-japan') === key ? 'true' : 'false'); });
   }
@@ -935,7 +935,7 @@
   var norwayFits = {
     boxy: {
       name: 'Boxy',
-      desc: '<b>The Boxy fit</b> — Comfort Colors 3023CL. A slightly cropped, boxy body with wide, cute short sleeves and a vintage wash. The shortest of the three fits. Black is out of stock in XL in this fit right now.',
+      desc: '<b>The Boxy fit.</b> A slightly cropped, boxy body with wide, cute short sleeves and a vintage wash. The shortest of the three fits. Black is out of stock in XL in this fit right now.',
       colors: [
         ['White','#f7f5ef'], ['Ivory','#efe6d0'], ['Pepper','#43413d'], ['Black','#1d1d1f']
       ],
@@ -943,7 +943,7 @@
     },
     classic: {
       name: 'Classic Fit',
-      desc: '<b>The Classic Fit</b> — Comfort Colors 1717. A longer, regular fit with a familiar unisex shape — closest to a classic tee, and kind to long torsos. Bay is its muted grey-green.',
+      desc: '<b>The Classic Fit.</b> A longer, regular fit with a familiar unisex shape — closest to a classic tee, and kind to long torsos. Bay is its muted grey-green.',
       colors: [
         ['White','#f7f5ef'], ['Ivory','#efe6d0'], ['Pepper','#43413d'], ['Bay','#71867f'], ['Black','#1d1d1f']
       ],
@@ -951,7 +951,7 @@
     },
     oversized: {
       name: 'Oversized Fit',
-      desc: '<b>The Oversized Fit</b> — Bella+Canvas 3010. The long, oversized one: wide body, dropped shoulders, about 7″ longer than the Boxy at a size small. Forest is its deep green.',
+      desc: '<b>The Oversized Fit.</b> The long, oversized one: wide body, dropped shoulders, about 7″ longer than the Boxy at a size small. Forest is its deep green.',
       colors: [
         ['White','#f7f5ef'], ['Natural','#e3d5bd'], ['Dark Grey','#55565a'], ['Black','#1d1d1f'], ['Forest','#2f4536']
       ],
@@ -979,7 +979,7 @@
       swatchesN.appendChild(d);
     });
     shopLinkN.href = f.url;
-    shopLinkN.textContent = 'Shop the ' + f.name + ' fit →';
+    shopLinkN.textContent = 'Shop the ' + f.name + (f.name === 'Boxy' ? ' fit' : '') + ' →';
     shopNoteN.textContent = 'Opens the Norway ' + f.name + ' listing in the store.';
     fitBtnsN.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fit-norway') === key ? 'true' : 'false'); });
   }
