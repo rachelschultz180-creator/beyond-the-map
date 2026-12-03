@@ -198,6 +198,12 @@
   .detail-list li::before{content:"—";color:var(--gold);font-weight:800}
   .shop-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .shop-cta small{color:var(--ink-soft)}
+  .returns-note{
+    margin-top:34px;border:1px solid var(--line);background:var(--card);
+    border-radius:var(--radius);padding:20px 24px;max-width:52rem;
+  }
+  .returns-note h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;margin:0 0 6px;line-height:1.2}
+  .returns-note p{margin:0;color:var(--ink-soft);font-size:.97rem}
 
   /* ---------- destination cards ---------- */
   .dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -448,6 +454,10 @@
           </div>
         </div>
       </div>
+      <aside class="returns-note" aria-label="Returns">
+        <h3>Made to order, with a simple promise</h3>
+        <p>Every shirt is made to order, just for you. If yours arrives damaged or misprinted, report it within 30 days of delivery with a photo and you'll get a free reprint or a refund — nothing needs to be sent back. Because each shirt is printed to order, returns and exchanges aren't available for a wrong size or a change of mind, so please check the size guide before ordering.</p>
+      </aside>
     </div>
   </section>
 
