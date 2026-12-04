@@ -663,7 +663,6 @@
           <input type="text" id="dreamNote" maxlength="60" value="Saving a little every month. It's happening." autocomplete="off" style="font-family:'Caveat',cursive;font-size:1.4rem" />
           <div class="dream-actions">
             <button type="button" class="btn btn-navy" id="copyBtn">Copy my dream</button>
-            <button type="button" class="btn btn-outline" id="pinBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.08 2.46 7.58 5.96 9.13-.08-.78-.16-1.98.03-2.83.17-.73 1.1-4.65 1.1-4.65s-.28-.56-.28-1.39c0-1.3.75-2.27 1.69-2.27.8 0 1.18.6 1.18 1.31 0 .8-.51 2-.77 3.11-.22.93.46 1.68 1.37 1.68 1.65 0 2.92-1.74 2.92-4.25 0-2.22-1.6-3.78-3.88-3.78-2.65 0-4.2 1.98-4.2 4.04 0 .8.31 1.66.69 2.13.08.09.09.17.07.27-.07.31-.24.95-.27 1.09-.04.18-.14.22-.33.13-1.25-.58-2.03-2.4-2.03-3.87 0-3.15 2.29-6.04 6.6-6.04 3.46 0 6.16 2.47 6.16 5.77 0 3.44-2.17 6.22-5.19 6.22-1.01 0-1.97-.53-2.29-1.15l-.62 2.37c-.23.87-.84 1.96-1.25 2.62.94.29 1.94.45 2.97.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>Save to Pinterest</button>
             <span class="copied" id="copiedMsg" role="status"></span>
           </div>
           <p style="color:var(--ink-soft);font-size:.93rem;margin-top:16px">Paste it onto your actual vision board, your notes app, anywhere Future You will see it. The best requests here are how new destinations join the series.</p>
@@ -1159,12 +1158,6 @@
     }
   });
 
-  document.getElementById('pinBtn').addEventListener('click', function(){
-    var text = 'Next year in ' + (input.value.trim() || 'somewhere') + ' ' + flower.textContent + ' — Beyond the Map';
-    if (note.value.trim()) text += ' — ' + note.value.trim();
-    var pinUrl = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent('https://shopbeyondthemap.com') + '&description=' + encodeURIComponent(text);
-    window.open(pinUrl, '_blank', 'noopener,width=750,height=720');
-  });
   refreshPoster();
 })();
 </script>
