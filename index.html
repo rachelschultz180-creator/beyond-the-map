@@ -217,6 +217,17 @@
   .fit-tabs button[aria-pressed="true"]{background:var(--navy);color:#f3eddd;border-color:var(--navy)}
   .fit-desc{color:var(--ink-soft);margin:12px 0 0;min-height:3.2em}
   .fit-desc b{color:var(--ink)}
+  .fit-hint{font-size:.92rem;color:var(--ink-soft);margin:20px 0 0}
+  .fit-hint b{color:var(--ink)}
+  .fit-hint + .fit-tabs{margin-top:10px}
+
+  /* ---------- how to shop ---------- */
+  .how{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .how-step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 20px}
+  .how-step .num{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1;display:block;margin-bottom:10px}
+  .how-step h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:600;margin:0 0 6px;line-height:1.15}
+  .how-step p{margin:0;color:var(--ink-soft);font-size:.97rem}
   .colors-label{font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin:20px 0 10px;color:var(--ink-soft)}
   .swatches{display:flex;gap:10px;flex-wrap:wrap}
   .swatch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--ink-soft);width:64px;text-align:center}
@@ -408,7 +419,7 @@
     .nav{gap:8px}
   }
   @media (max-width:900px){
-    .hero-grid,.shop-grid,.dest-grid,.idea-grid,.dream-grid,.request-grid,.story-grid{grid-template-columns:1fr}
+    .hero-grid,.shop-grid,.dest-grid,.idea-grid,.dream-grid,.request-grid,.story-grid,.how-grid{grid-template-columns:1fr}
     .story-board{transform:none}
     .viewer{position:static}
     .poster-col{position:static}
@@ -542,6 +553,34 @@
     </div>
   </section>
 
+  <!-- HOW TO SHOP -->
+  <section class="how" style="padding:56px 0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:28px">
+        <span class="label">New here?</span>
+        <h2>How shopping works</h2>
+        <p>Every design comes in three fits, and each fit has its own colors. Here's the quick version…</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <span class="num">1</span>
+          <h3>Pick your place</h3>
+          <p>Find the destination you're dreaming about and scroll to its section below. Ireland, Japan, Paris, Tromsø… they're all down there.</p>
+        </div>
+        <div class="how-step">
+          <span class="num">2</span>
+          <h3>Tap a fit to see it</h3>
+          <p>Each design comes in three fits: <b>Boxy</b>, <b>Classic Fit</b>, and <b>Oversized Fit</b>. Tap a fit's name and the colors, the details, and the shop button all switch to that fit.</p>
+        </div>
+        <div class="how-step">
+          <span class="num">3</span>
+          <h3>Shop that fit</h3>
+          <p>The button under the fits opens that exact shirt in the store, where you pick your color and size (S–2XL) and check out. Every shirt is printed to order, just for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SHOP IRELAND -->
   <section id="shop">
     <div class="wrap">
@@ -568,6 +607,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="irelandFitTabs" role="group" aria-label="Choose a fit">
             <button type="button" data-fit="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-fit="classic" aria-pressed="false">Classic Fit</button>
@@ -623,6 +663,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="japanFitTabs" role="group" aria-label="Choose a fit for Japan tee">
             <button type="button" data-fit-japan="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-fit-japan="classic" aria-pressed="false">Classic Fit</button>
@@ -678,6 +719,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="norwayFitTabs" role="group" aria-label="Choose a fit for Norway tee">
             <button type="button" data-fit-norway="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-fit-norway="classic" aria-pressed="false">Classic Fit</button>
@@ -733,6 +775,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="jerusalemFitTabs" role="group" aria-label="Choose a fit for Jerusalem tee">
             <button type="button" data-dfit="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-dfit="classic" aria-pressed="false">Classic Fit</button>
@@ -788,6 +831,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="parisFitTabs" role="group" aria-label="Choose a fit for Paris tee">
             <button type="button" data-dfit="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-dfit="classic" aria-pressed="false">Classic Fit</button>
@@ -843,6 +887,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="breckenridgeFitTabs" role="group" aria-label="Choose a fit for Breckenridge tee">
             <button type="button" data-dfit="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-dfit="classic" aria-pressed="false">Classic Fit</button>
@@ -898,6 +943,7 @@
           </div>
           <p class="price-note">Sizes S–2XL · Printed to order · Three fits, same artwork</p>
 
+          <p class="fit-hint"><b>Three fits, one design.</b> Tap a fit to see its colors… the shop button below follows your pick.</p>
           <div class="fit-tabs" id="stlouisFitTabs" role="group" aria-label="Choose a fit for St. Louis tee">
             <button type="button" data-dfit="boxy" aria-pressed="true">Boxy</button>
             <button type="button" data-dfit="classic" aria-pressed="false">Classic Fit</button>
