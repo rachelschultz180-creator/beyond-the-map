@@ -140,8 +140,14 @@
   .hero-frame{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center}
   .arch .hero-frame img{width:100%;height:100%;object-fit:contain;transition:opacity .35s ease}
   .hero-frame img.fading{opacity:0}
-  #heroPlace{display:inline-block;transition:opacity .35s ease}
-  #heroPlace.fading{opacity:0}
+  /* The rotating word itself gets NO opacity fade (the photo still crossfades).
+     Cormorant's capital J reaches ~0.24em below the baseline and a touch left
+     of the word's start, outside this span's box; when the word changed inside
+     a fading (composited) span, iOS Safari repainted only the new word's ink
+     and left the tip of Japan's J painted under the next word's first letter —
+     the stray cream dot seen under "Paris" and "Tromsø". A plain, unfaded
+     text swap makes the browser repaint the old glyph's full ink. */
+  #heroPlace{display:inline-block}
   .hero-dest-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .hero-dest-links a{
     text-decoration:none;font-size:.85rem;font-weight:700;color:var(--ink-soft);
@@ -1276,7 +1282,6 @@
     var heroIdx = 0;
     setInterval(function(){
       heroImg.classList.add('fading');
-      heroPlace.classList.add('fading');
       setTimeout(function(){
         heroIdx = (heroIdx + 1) % heroPlaces.length;
         var p = heroPlaces[heroIdx];
@@ -1286,7 +1291,6 @@
         heroCapText.textContent = p.cap;
         heroHand.textContent = p.hand;
         heroImg.classList.remove('fading');
-        heroPlace.classList.remove('fading');
       }, 360);
     }, 4200);
   }
