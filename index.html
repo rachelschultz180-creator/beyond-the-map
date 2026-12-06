@@ -142,12 +142,17 @@
   .hero-frame img.fading{opacity:0}
   /* The rotating word itself gets NO opacity fade (the photo still crossfades).
      Cormorant's capital J reaches ~0.24em below the baseline and a touch left
-     of the word's start, outside this span's box; when the word changed inside
-     a fading (composited) span, iOS Safari repainted only the new word's ink
-     and left the tip of Japan's J painted under the next word's first letter —
-     the stray cream dot seen under "Paris" and "Tromsø". A plain, unfaded
-     text swap makes the browser repaint the old glyph's full ink. */
-  #heroPlace{display:inline-block}
+     of the word's start, outside this span's natural box — and iOS Safari
+     does not repaint ink that falls outside an element's box when its text
+     changes, so the tip of Japan's J stayed painted under the next word's
+     first letter (the stray cream dot seen under "Paris" and "Tromsø").
+     Removing the fade was not enough on its own, so the box itself now
+     contains the ink: padding-bottom (.34em) covers the full descender and
+     a little padding-left covers the J's leftward tail, with equal negative
+     margins so the word sits exactly where it did and nothing below shifts.
+     The swap script also replaces the node outright each rotation, so the
+     old word's painted layer is discarded whole rather than repainted. */
+  #heroPlace{display:inline-block;padding:0 0 .34em .1em;margin:0 0 -.34em -.1em}
   .hero-dest-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .hero-dest-links a{
     text-decoration:none;font-size:.85rem;font-weight:700;color:var(--ink-soft);
@@ -1287,7 +1292,13 @@
         var p = heroPlaces[heroIdx];
         heroImg.src = p.img;
         heroImg.alt = p.alt;
-        heroPlace.textContent = p.name;
+        /* Replace the word's node outright instead of editing its text:
+           the old node (and everything it painted, descender included)
+           is removed whole, so no trace of the previous word can linger. */
+        var freshPlace = heroPlace.cloneNode(false);
+        freshPlace.textContent = p.name;
+        heroPlace.parentNode.replaceChild(freshPlace, heroPlace);
+        heroPlace = freshPlace;
         heroCapText.textContent = p.cap;
         heroHand.textContent = p.hand;
         heroImg.classList.remove('fading');
