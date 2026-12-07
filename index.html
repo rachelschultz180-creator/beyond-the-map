@@ -221,16 +221,22 @@
   .status-soon{display:inline-flex;align-items:center;gap:7px;background:var(--rose-soft);color:var(--ink);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 13px}
   .fit-label{font-weight:800;font-size:1.05rem;color:var(--ink);margin:26px 0 10px;line-height:1.35}
   .fit-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px;border-radius:16px}
+  /* Fit pills use fixed light colors in BOTH color schemes. They used to be
+     built from --navy and --card, which both go near-black in dark mode, so
+     the unselected pill's dark label sat on a dark background and vanished
+     until it was tapped. Both options now stay cream with dark navy text and
+     a strong border at all times; the selected pill is marked with a
+     checkmark, a warm gold tint and a gold ring instead of a dark fill. */
   .fit-tabs button{
-    border:2px solid var(--navy);background:var(--card);color:var(--navy);
+    border:2px solid #1c2b3a;background:#f7f2e3;color:#1c2b3a;
     border-radius:999px;padding:12px 24px;font-weight:800;font-family:inherit;cursor:pointer;min-height:54px;font-size:1rem;
-    box-shadow:0 3px 0 var(--navy);
+    box-shadow:0 3px 0 #1c2b3a;
     transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
   }
-  .fit-tabs button:hover{background:var(--paper-2);transform:translateY(-1px);box-shadow:0 4px 0 var(--navy)}
-  .fit-tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}
+  .fit-tabs button:hover{background:#fffaf0;transform:translateY(-1px);box-shadow:0 4px 0 #1c2b3a}
+  .fit-tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c2b3a}
   .fit-tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .fit-tabs button[aria-pressed="true"]{background:var(--navy);color:#f3eddd;border-color:var(--navy);box-shadow:0 3px 0 var(--navy-deep)}
+  .fit-tabs button[aria-pressed="true"]{background:#f1e2b8;color:#1c2b3a;border-color:#8a6d2f;box-shadow:0 0 0 3px var(--gold),0 3px 0 #8a6d2f}
   .fit-tabs button[aria-pressed="true"]::before{content:"\2713  "}
   .fit-tabs.pulse{animation:fitPulse 1.5s ease}
   @keyframes fitPulse{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 4px var(--gold)}}
