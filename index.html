@@ -1740,6 +1740,8 @@
     var cJ = document.getElementById('viewCapJ');
     var pnJ = secJ ? secJ.querySelector('.price-note') : null;
     var tgJ = vJ ? vJ.querySelector('.view-toggle') : null;
+    var dlJ = secJ ? secJ.querySelector('.detail-list') : null;
+    var flJ = secJ ? secJ.querySelector('.fit-label') : null;
     var cueJ = vJ ? vJ.querySelector('.tee-cue') : null;
     if (f.img){
       if (!iJ.getAttribute('data-orig')){ iJ.setAttribute('data-orig', iJ.src); iJ.setAttribute('data-orig-alt', iJ.alt); }
@@ -1750,12 +1752,16 @@
       if (tgJ) tgJ.style.display = 'none';
       if (cueJ) cueJ.style.display = 'none';
       if (pnJ){ if (!pnJ.getAttribute('data-orig')) pnJ.setAttribute('data-orig', pnJ.textContent); pnJ.textContent = f.noteText; }
+      if (dlJ){ if (!dlJ.getAttribute('data-orig')) dlJ.setAttribute('data-orig', dlJ.innerHTML); dlJ.innerHTML = '<li>Embroidered, not printed - the design is stitched in real thread.</li><li>Soft washed cotton with a garment-dyed, vintage feel.</li><li>One size fits most, with an adjustable strap at the back.</li>'; }
+      if (flJ){ if (!flJ.getAttribute('data-orig')) flJ.setAttribute('data-orig', flJ.textContent); flJ.textContent = 'Pick a style\u2026'; }
     } else if (iJ.getAttribute('data-orig')){
       iJ.src = iJ.getAttribute('data-orig'); iJ.alt = iJ.getAttribute('data-orig-alt');
       cJ.textContent = 'The full scene, printed large across the back.';
       if (tgJ) tgJ.style.display = '';
       if (cueJ) cueJ.style.display = '';
       if (pnJ && pnJ.getAttribute('data-orig')) pnJ.textContent = pnJ.getAttribute('data-orig');
+      if (dlJ && dlJ.getAttribute('data-orig')) dlJ.innerHTML = dlJ.getAttribute('data-orig');
+      if (flJ && flJ.getAttribute('data-orig')) flJ.textContent = flJ.getAttribute('data-orig');
     }
     fitBtnsJ.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fit-japan') === key ? 'true' : 'false'); });
   }
@@ -1868,6 +1874,8 @@
     var cN = document.getElementById('viewCapN');
     var pnN = secN ? secN.querySelector('.price-note') : null;
     var tgN = vN ? vN.querySelector('.view-toggle') : null;
+    var dlN = secN ? secN.querySelector('.detail-list') : null;
+    var flN = secN ? secN.querySelector('.fit-label') : null;
     var cueN = vN ? vN.querySelector('.tee-cue') : null;
     if (f.img){
       if (!iN.getAttribute('data-orig')){ iN.setAttribute('data-orig', iN.src); iN.setAttribute('data-orig-alt', iN.alt); }
@@ -1878,12 +1886,16 @@
       if (tgN) tgN.style.display = 'none';
       if (cueN) cueN.style.display = 'none';
       if (pnN){ if (!pnN.getAttribute('data-orig')) pnN.setAttribute('data-orig', pnN.textContent); pnN.textContent = f.noteText; }
+      if (dlN){ if (!dlN.getAttribute('data-orig')) dlN.setAttribute('data-orig', dlN.innerHTML); dlN.innerHTML = '<li>Embroidered, not printed - the design is stitched in real thread.</li><li>Soft washed cotton with a garment-dyed, vintage feel.</li><li>One size fits most, with an adjustable strap at the back.</li>'; }
+      if (flN){ if (!flN.getAttribute('data-orig')) flN.setAttribute('data-orig', flN.textContent); flN.textContent = 'Pick a style\u2026'; }
     } else if (iN.getAttribute('data-orig')){
       iN.src = iN.getAttribute('data-orig'); iN.alt = iN.getAttribute('data-orig-alt');
       cN.textContent = 'The full scene, printed large across the back.';
       if (tgN) tgN.style.display = '';
       if (cueN) cueN.style.display = '';
       if (pnN && pnN.getAttribute('data-orig')) pnN.textContent = pnN.getAttribute('data-orig');
+      if (dlN && dlN.getAttribute('data-orig')) dlN.innerHTML = dlN.getAttribute('data-orig');
+      if (flN && flN.getAttribute('data-orig')) flN.textContent = flN.getAttribute('data-orig');
     }
     fitBtnsN.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fit-norway') === key ? 'true' : 'false'); });
   }
@@ -1995,6 +2007,9 @@
       note.textContent = 'Opens the ' + o.place + ' ' + f.name + ' listing in the store.';
       var pn2 = secP ? secP.querySelector('.price-note') : null;
       var cue2 = viewer ? viewer.querySelector('.tee-cue') : null;
+      var tg2 = viewer ? viewer.querySelector('.view-toggle') : null;
+      var dl2 = secP ? secP.querySelector('.detail-list') : null;
+      var fl2 = secP ? secP.querySelector('.fit-label') : null;
       if (f.img){
         img.src = f.img; img.alt = f.alt; cap.textContent = f.capText;
         viewer.classList.remove('front');
@@ -2002,13 +2017,19 @@
         if (bB) bB.style.display = 'none';
         if (bF) bF.style.display = 'none';
         if (cue2) cue2.style.display = 'none';
+        if (tg2) tg2.style.display = 'none';
         if (pn2){ if (!pn2.getAttribute('data-orig')) pn2.setAttribute('data-orig', pn2.textContent); pn2.textContent = f.noteText; }
+        if (dl2){ if (!dl2.getAttribute('data-orig')) dl2.setAttribute('data-orig', dl2.innerHTML); dl2.innerHTML = '<li>Embroidered, not printed - the design is stitched in real thread.</li><li>Soft washed cotton with a garment-dyed, vintage feel.</li><li>One size fits most, with an adjustable strap at the back.</li>'; }
+        if (fl2){ if (!fl2.getAttribute('data-orig')) fl2.setAttribute('data-orig', fl2.textContent); fl2.textContent = 'Pick a style\u2026'; }
       } else if (img.getAttribute('data-cap-on')){
         img.src = o.backSrc; img.alt = o.backAlt; cap.textContent = 'The full scene, printed large across the back.';
         if (bB) bB.style.display = '';
         if (bF) bF.style.display = '';
         if (cue2) cue2.style.display = '';
+        if (tg2) tg2.style.display = '';
         if (pn2 && pn2.getAttribute('data-orig')) pn2.textContent = pn2.getAttribute('data-orig');
+        if (dl2 && dl2.getAttribute('data-orig')) dl2.innerHTML = dl2.getAttribute('data-orig');
+        if (fl2 && fl2.getAttribute('data-orig')) fl2.textContent = fl2.getAttribute('data-orig');
       }
       if (f.img) img.setAttribute('data-cap-on','1'); else img.removeAttribute('data-cap-on');
       btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-dfit') === key ? 'true' : 'false'); });
