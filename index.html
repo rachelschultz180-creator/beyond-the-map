@@ -2785,17 +2785,14 @@
 
   /* ----- fit tabs: when a fit is picked, bring that section's shop button into view ----- */
   document.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('button[data-dfit], button[data-fit]') : null;
+    var b = e.target.closest ? e.target.closest('button[data-dfit], button[data-fit], button[data-fit-japan], button[data-fit-norway]') : null;
     if (!b) return;
     var sec = b.closest('section');
     if (!sec) return;
     var cta = sec.querySelector('.shop-cta');
     if (!cta) return;
     setTimeout(function(){
-      var r = cta.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight){
-        cta.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      cta.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 60);
   });
 
