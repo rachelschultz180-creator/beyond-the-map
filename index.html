@@ -2783,6 +2783,22 @@
   bindCitySearch(document.getElementById('citySearch'), document.getElementById('citySearchBtn'), document.getElementById('citySearchResult'), document.getElementById('citySuggest'));
   bindCitySearch(document.getElementById('citySearch2'), document.getElementById('citySearchBtn2'), document.getElementById('citySearchResult2'), document.getElementById('citySuggest2'));
 
+  /* ----- fit tabs: when a fit is picked, bring that section's shirt viewer into view ----- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-dfit], button[data-fit]') : null;
+    if (!b) return;
+    var sec = b.closest('section');
+    if (!sec) return;
+    var viewer = sec.querySelector('.viewer');
+    if (!viewer) return;
+    setTimeout(function(){
+      var r = viewer.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight){
+        viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
+  });
+
   refreshPoster();
 })();
 </script>
