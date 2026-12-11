@@ -625,6 +625,21 @@
     </div>
   </section>
 
+  <!-- SHOP SEARCH -->
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <div class="city-search" style="margin-top:0">
+        <label for="citySearch2">Looking for a particular city?</label>
+        <div class="city-search-row">
+          <input type="text" id="citySearch2" placeholder="Type a city or country — if it's a shirt, we'll take you straight to it…" autocomplete="off" />
+          <button type="button" class="btn btn-navy" id="citySearchBtn2">Search</button>
+        </div>
+        <div class="chips" id="citySuggest2" style="margin:10px 0 0" hidden></div>
+        <p class="city-search-result" id="citySearchResult2" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- SHOP IRELAND -->
   <section id="shop">
     <div class="wrap">
@@ -2674,10 +2689,6 @@
     'edinburgh':    { label: 'Scotland', href: '#shop-scotland' },
     'stonehaven':   { label: 'Stonehaven', href: '#shop-stonehaven' }
   };
-  var cityInput = document.getElementById('citySearch');
-  var cityBtn = document.getElementById('citySearchBtn');
-  var cityResult = document.getElementById('citySearchResult');
-  var citySuggest = document.getElementById('citySuggest');
   var reqCity = document.getElementById('reqCity');
 
   function normCity(s){ return s.toLowerCase().trim().replace(/\s+/g, ' '); }
@@ -2708,6 +2719,7 @@
     });
     return found;
   }
+  function bindCitySearch(cityInput, cityBtn, cityResult, citySuggest){
   function runCitySearch(){
     var raw = cityInput.value.trim();
     var q = normCity(raw);
@@ -2767,6 +2779,9 @@
     });
     citySuggest.hidden = false;
   });
+  }
+  bindCitySearch(document.getElementById('citySearch'), document.getElementById('citySearchBtn'), document.getElementById('citySearchResult'), document.getElementById('citySuggest'));
+  bindCitySearch(document.getElementById('citySearch2'), document.getElementById('citySearchBtn2'), document.getElementById('citySearchResult2'), document.getElementById('citySuggest2'));
 
   refreshPoster();
 })();
